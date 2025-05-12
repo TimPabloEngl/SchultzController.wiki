@@ -38,7 +38,7 @@ Rather than causing the entire print job to halt, unsupported operations return 
 | **TogglePitch**        | Reads EEPROM pitch, flips between 2 mm and 4 mm, writes back, and returns `ok Pitch set`.              | Unsupported: tells user to use the physical pitch-control buttons.                          | `"ok Adjust the pitch using the two control buttons located below the wide feeder’s display"`                 |
 | **GetStatus**          | Queries feeder for status flags (e.g. shutter open/closed, tape end, errors). Returns e.g. `OK`/`ERR`. | Unsupported: always returns “unknown,” so host software knows it must be verified manually. | `"ok getFeederStatus: feeder UNKNOWN (verify feeder status manually)"`                                        |
 | **DriverInfo**         | (M115) Reports firmware name and version.                                                              | Identical behavior—wide-feeder extension simply inherits host firmware info.                | `"FIRMWARE_NAME: Schultz Feeder Controller, FIRMWARE_VERSION: 2.0"`                                           |
-| **Self-Test**          | (M650/M651) Starts or stops built-in self-test; feeder must ack.                                       | Behaves exactly like narrow feeder: if there’s no ack, reports error; otherwise `ok`.       | Same as original: `"ok Self test started"` / `"ok Self test stopped"` or `"error No acknowledge from feeder"` |
+
 
 
 
