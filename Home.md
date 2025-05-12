@@ -25,9 +25,9 @@ Operators should confirm feeder status, pitch, and clear counts directly on the 
 Rather than causing the entire print job to halt, unsupported operations return an *ok* status with a descriptive message, so higher-level software can continue without interruption.
 
 
-## Command Behavior Comparison: Narrow vs. Wide Feeders
+## Command Behavior Comparison: SchulzFeeder(Narrow Feeders)vs. EnglFeederExtension(Wide Feeders)
 
-| **Actuator**           | **Original Behavior**                                                                                  | **Wide-Feeder Behavior**                                                                    | **Notes / Message Returned**                                                                                  |
+| **Actuator**           | **SchulzFeeder(Narrow Feeders) Behavior**                                                                                  | **EnglFeederExtension(Wide Feeders) Behavior**                                                                    | **Notes / Message Returned**                                                                                  |
 |------------------------|--------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------|
 | **GetID**              | Reads the 16-bit feeder ID from EEPROM and returns e.g. `ID: 1234L` or `ID: 1234R`.                    | Always returns a generic placeholder.                                                       | `"ID: Wide feeder unknown ID"`                                                                                |
 | **Pre-Pick**           | Opens the shutter; feeder must acknowledge with “ok Shutter opened” or error.                          | Attempts to open, but never errors—on failure still returns `ok`.                           | If feeder doesn’t ack: `"Pre-pick functionality is not available for specific wide feeder configurations."`   |
