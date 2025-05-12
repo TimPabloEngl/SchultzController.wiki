@@ -42,9 +42,9 @@ Rather than causing the entire print job to halt, unsupported operations return 
 
 
 
-## Actuators
+## Narrow Feeder(≤ 8 mm) Actuators
 
-The EnglFeederExtension is an extension of the SchultzFeeder(SlotSchultzFeeder ), and both use the same actuators. You will need to define the following set of actuators as described in the  [SchulzFeeder Wiki](https://github.com/bilsef/SchultzController) :
+The EnglFeederExtension is an extension of the SchultzFeeder(SlotSchultzFeeder ), and both use the same actuators. You will need to define the following set of actuators as described in the  [SchulzFeeder Wiki](https://github.com/openpnp/openpnp/wiki/SchultzFeeder-and-SlotSchultzFeeder) :
 1. GetID   - Reads the feeder ID from the EEPROM.
 2. Pre-Pick  - Opens the shutter.
 3. Post-Pick  - Closes shutter and advances the tape.
@@ -55,9 +55,27 @@ The EnglFeederExtension is an extension of the SchultzFeeder(SlotSchultzFeeder )
 8. TogglePitch  - Toggles between 2mm and 4mm pitch.
 9. GetStatus  - Reports the feeder status.
 
+## Wide Feeder(> 8 mm) Actuators
+
+Please note that actuators for wide feeders must also be defined and then manually selected in OpenPNP for the wide feeders before use.
+
+10. GetIDWide – Always returns a generic placeholder.  
+11. Pre-PickWide – Attempts to open shutter; never reports an error.  
+12. Post-PickWide – Closes shutter and advances tape; ignores any advance-error.  
+13. AdvanceIgnoreErrorWide – Always advances, regardless of feeder errors.  
+14. GetFeedCountWide – Unsupported — no EEPROM access.  
+15. ClearFeedCountWide – Unsupported — cannot reset count remotely.  
+16. GetPitchWide – Unsupported — must check the local display.  
+17. TogglePitchWide – Unsupported — instructs user to use the physical controls.  
+18. GetStatusWide – Always returns “unknown” — operator must verify manually.  
+
+
+
 If you are using more than one controller, you will need a set of actuators for each one.  They require unique names, so add a prefix or suffix to identify which controller they will be used with (for example East, West).
 
 Example actuators in machine.xml
+
+
 
 ```
          <actuator class="org.openpnp.machine.reference.ReferenceActuator" id="actSchultzGetID" name="SchultzGetID" value-type="Double" value-type-confirmed="true" default-on-double="0.0" default-on-string="" default-off-double="0.0" default-off-string="" interlock-actuator="false" driver-id="DRV1685dcff7c76eec8" coordinated-before-actuate="false" coordinated-after-actuate="false" coordinated-before-read="false" enabled-actuation="LeaveAsIs" homed-actuation="LeaveAsIs" disabled-actuation="LeaveAsIs" index="0">
