@@ -4,7 +4,7 @@ The EnglFeederExtension uses the same Hardware setup as the SchultzController. Y
 
 ## Extension Overview
 
-This extension enhances the **SchulzFeeder** firmware by adding support for *“wide” feeders*—feeders whose internal status cannot be queried in the same way as the existing narrow feeders. 
+This extension enhances the SchulzFeeder firmware by adding support for “wide” feeders—feeders with a tape width greater than 8 mm, whose internal status cannot be queried in the same way as the existing narrow feeders (≤ 8 mm), which support direct feedback and monitoring.
 
 To accommodate these devices, a number of new **M-codes** (G-code commands) are introduced. When a wide-feeder-specific command is invoked, the firmware will:
 
@@ -13,6 +13,16 @@ To accommodate these devices, a number of new **M-codes** (G-code commands) are 
 3. Disable certain safety and diagnostic features that would normally rely on feeder feedback  
 4. Return a friendly status message indicating that the function is not supported or must be performed manually
 
+## Limitations & Safety Notes
+
+### Safety Features Disabled  
+Since wide feeders cannot acknowledge errors or boundary conditions, features such as tape-end detection, stall detection, and error-count tracking are bypassed.
+
+### Manual Verification Required  
+Operators should confirm feeder status, pitch, and clear counts directly on the feeder’s own display or controls.
+
+### Graceful Degradation  
+Rather than causing the entire print job to halt, unsupported operations return an *ok* status with a descriptive message, so higher-level software can continue without interruption.
 
 ## Actuators
 
