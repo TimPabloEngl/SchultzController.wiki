@@ -44,7 +44,7 @@ Rather than causing the entire print job to halt, unsupported operations return 
 
 ## Actuators
 
-The EnglFeederExtension is an extension of the SchultzFeeder(SlotSchultzFeeder ), and both use the same actuators. You will need to define the following set of actuators:
+The EnglFeederExtension is an extension of the SchultzFeeder(SlotSchultzFeeder ), and both use the same actuators. You will need to define the following set of actuators as described in the  [SchulzFeeder Wiki](https://github.com/bilsef/SchultzController) :
 1. GetID   - Reads the feeder ID from the EEPROM.
 2. Pre-Pick  - Opens the shutter.
 3. Post-Pick  - Closes shutter and advances the tape.
