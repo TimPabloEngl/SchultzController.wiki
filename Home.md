@@ -295,7 +295,7 @@ Add a Gcode driver for each controller.  In the driver, you define the Gcode tha
 # Setup
 
 ![AddFeeder](https://user-images.githubusercontent.com/2394996/77239413-9d35bd80-6b97-11ea-9b1b-fa7b82e74a6a.png)
-//![AddFeeder](https://github.com/user-attachments/assets/912ae4b4-fc9f-4eca-aca9-1f6814585090)
+
 ![AddFeeder](https://private-user-images.githubusercontent.com/125415877/451931275-912ae4b4-fc9f-4eca-aca9-1f6814585090.png)
 
 1. Add a SlotSchultzFeeder by using the New Feeder button in the Feeders panel. The feeder will have a default bank assigned. If you want to change the name, click New and overwrite the automatically assigned name.
