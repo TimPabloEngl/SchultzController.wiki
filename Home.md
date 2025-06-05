@@ -295,9 +295,6 @@ Add a Gcode driver for each controller.  In the driver, you define the Gcode tha
 # Setup
 
 ![AddFeeder](https://user-images.githubusercontent.com/2394996/77239413-9d35bd80-6b97-11ea-9b1b-fa7b82e74a6a.png)
-![AddFeeder](https://github.com/user-attachments/assets/912ae4b4-fc9f-4eca-aca9-1f6814585090)
-
-
 1. Add a SlotSchultzFeeder by using the New Feeder button in the Feeders panel. The feeder will have a default bank assigned. If you want to change the name, click New and overwrite the automatically assigned name.
 2. Set the SlotSchultzFeeder's name by double clicking it in the table. Use whatever name you use to identify the slot on the machine.
 3. Physically mount the feeder you wish to use in this slot.
@@ -310,9 +307,22 @@ Add a Gcode driver for each controller.  In the driver, you define the Gcode tha
 10. Set the pick location of the feeder by centering the camera over the exposed part in the feeder and click the camera capture button in the Feeder Offsets section.  The offsets will be set to the feeder location minus the current location.  Adjust the rotation of the part in the feeder if required.
 11. Click the Feed and Pick button in the toolbar and test it out!
 
-There are some options for the PrePick and PostPick actuators, depending on how you will use the feeder.  In some cases, you may not use the shutter.  In that case you would use the feed (PostPick or AdvanceIgnoreError) for the PrePick actuator and leave the PostPick actuator blank.
+![AddFeeder](https://github.com/user-attachments/assets/912ae4b4-fc9f-4eca-aca9-1f6814585090)
 
-For initial testing, you might use AdvanceIgnoreError for the PostPick actuator, but once you have a reel loaded and the cover tape tension is correct, change it to the regular PostPick actuator.
+
+1. Add a EnglSchultzFeeder by using the New Feeder button in the Feeders panel. The feeder will have a default bank assigned. If you want to change the name, click New and overwrite the automatically assigned name.
+2. Set the EnglFeeder's name by double clicking it in the table. Use whatever name you use to identify the slot on the machine.
+3. Physically mount the feeder you wish to use in this slot.
+4. Assign the Feeder Number from 0 to 40.
+5. Select the actuators using the selection box for each actuator.
+6. Test the acutators using the buttons to the right of the actuator name.
+7. When the Get ID actuator is working, you should see the massage: ".  Click the New button next to the feeder line in the Slot panel.  A new feeder will be crated with the feeder ID.
+8. For the feeder Location, use the fiducial dot of the feeder.  After assigning a Fiducial Part and adjusting the pipeline to recognize it, you can click the Fiducial icon to locate the feeder precicely.  This is also useful when swapping feeders in the slot, since the position can change slightly.
+9. Choose the part that is installed in the feeder. Typically you will keep this value set until you replace the reel in the feeder.
+10. Set the pick location of the feeder by centering the camera over the exposed part in the feeder and click the camera capture button in the Feeder Offsets section.  The offsets will be set to the feeder location minus the current location.  Adjust the rotation of the part in the feeder if required.
+11. Click the Feed and Pick button in the toolbar and test it out!
+
+There are some options for the PrePick and PostPick actuators, depending on how you will use the feeder.  
 
 # Usage
 
@@ -333,24 +343,5 @@ To change the part installed in a particular feeder:
 3. Press Apply to save your changes.
 4. If you would like to keep track of how many parts are used, you can clear the count.
 
-# Scripts
-
-There are a number of scripts available to aid in the use of these feeders.  The scripts are located here: [SchultzController Scripts](https://github.com/bilsef/SchultzController/tree/master/Scripts)
-
-## CreateShultzFeeders.js
-
-This script automates adding feeder slots to OpenPnP.  [Instructions for using the script.](https://github.com/bilsef/SchultzController/wiki/4.-Create-feeder-slots-in-OpenPnP)
-
-## AlignFeeders.js
-
-This script moves the head mounted camera to each SlotSchultzFeeder location and adjust the location based on the fiducial.  Useful to run after the above script executes, and after feeders are swapped out between jobs.
-
-## LoadFeederSlots.js
-
-Checks each SlotSchultzFeeder location to see what feeder is installed and updates the slot.  Run after feeders are swapped out.  Feeders must already be in the database (see step 7 in [[Setup]]).
-
-## UnloadAllSlots.js
-
-Clears all SlotSchultzFeeder slots.
 
 
