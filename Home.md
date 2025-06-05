@@ -142,67 +142,161 @@ Example actuators in machine.xml
 
 ## Gcode Driver
 
-Add a Gcode driver for each controller.  In the driver, you define the Gcode that is sent and the response regex for each actuator.  Here is a sample for the above actuators.
+Add a Gcode driver for each controller.  In the driver, you define the Gcode that is sent and the response regex for each actuator.  Here is a sample for the above actuators (Schulz and Engl - Controller).
 
 ```
-         <driver class="org.openpnp.machine.reference.driver.GcodeDriver" id="DRV1685dcff7c76eec8" name="Schultz" motion-control-type="ToolpathFeedRate" communications="serial" connection-keep-alive="false" units="Millimeters" max-feed-rate="1000" backlash-offset-x="-1.0" backlash-offset-y="-1.0" backlash-offset-z="0.0" backlash-offset-r="0.0" non-squareness-factor="0.0" backlash-feed-rate-factor="0.1" timeout-milliseconds="5000" connect-wait-time-milliseconds="3000" visual-homing-enabled="true" backslash-escaped-characters-enabled="false" remove-comments="true" compress-gcode="false" logging-gcode="false" supporting-pre-move="false" using-letter-variables="true" infinity-timeout-milliseconds="60000">
-            <serial line-ending-type="LF" port-name="COM3" baud="115200" flow-control="RtsCts" data-bits="Eight" stop-bits="One" parity="None" set-dtr="false" set-rts="false" name="SerialPortCommunications"/>
-            <tcp line-ending-type="LF" ip-address="127.0.0.1" port="23" name="TcpCommunications"/>
-            <simulated line-ending-type="LF"/>
-            <homing-fiducial-location units="Millimeters" x="0.0" y="0.0" z="0.0" rotation="0.0"/>
-            <detected-firmware><![CDATA[FIRMWARE_NAME: Schultz Feeder Controller, FIRMWARE_VERSION: 2.0]]></detected-firmware>
-            <reported-axes><![CDATA[]]></reported-axes>
-            <command type="COMMAND_CONFIRM_REGEX">
-               <text><![CDATA[^ok.*]]></text>
-            </command>
-            <command type="COMMAND_ERROR_REGEX">
-               <text><![CDATA[^error.*]]></text>
-            </command>
-            <command head-mountable-id="actSchultzGetID" type="ACTUATOR_READ_COMMAND">
-               <text><![CDATA[M610N{IntegerValue}]]></text>
-            </command>
-            <command head-mountable-id="actSchultzGetID" type="ACTUATOR_READ_REGEX">
-               <text><![CDATA[^ok.*ID: (?<Value>.+)]]></text>
-            </command>
-            <command head-mountable-id="actSchultzPrePick" type="ACTUATE_DOUBLE_COMMAND">
-               <text><![CDATA[M600N{IntegerValue}]]></text>
-            </command>
-            <command head-mountable-id="actSchultzPostPick" type="ACTUATE_DOUBLE_COMMAND">
-               <text><![CDATA[M601N{IntegerValue}]]></text>
-            </command>
-            <command head-mountable-id="actSchultzAdvIgnorErr" type="ACTUATE_DOUBLE_COMMAND">
-               <text><![CDATA[M601N{IntegerValue}X1]]></text>
-            </command>
-            <command head-mountable-id="actSchultzGetCount" type="ACTUATOR_READ_COMMAND">
-               <text><![CDATA[M603N{IntegerValue}]]></text>
-            </command>
-            <command head-mountable-id="actSchultzGetCount" type="ACTUATOR_READ_REGEX">
-               <text><![CDATA[^ok.*count: (?<Value>\d+).*]]></text>
-            </command>
-            <command head-mountable-id="actSchultzClearCount" type="ACTUATE_DOUBLE_COMMAND">
-               <text><![CDATA[M623N{IntegerValue}]]></text>
-            </command>
-            <command head-mountable-id="actSchultzGetPitch" type="ACTUATOR_READ_COMMAND">
-               <text><![CDATA[M608N{IntegerValue}]]></text>
-            </command>
-            <command head-mountable-id="actSchultzGetPitch" type="ACTUATOR_READ_REGEX">
-               <text><![CDATA[^ok.(?<Value>.+)]]></text>
-            </command>
-            <command head-mountable-id="actSchultzTogglePitch" type="ACTUATE_DOUBLE_COMMAND">
-               <text><![CDATA[M628N{IntegerValue}]]></text>
-            </command>
-            <command head-mountable-id="actSchultzGetStatus" type="ACTUATOR_READ_COMMAND">
-               <text><![CDATA[M602N{IntegerValue}]]></text>
-            </command>
-            <command head-mountable-id="actSchultzGetStatus" type="ACTUATOR_READ_REGEX">
-               <text><![CDATA[^ok.*Status: (?<Value>.+)]]></text>
-            </command>
-         </driver>
+        <driver class="org.openpnp.machine.reference.driver.GcodeDriver" id="DRV1685dcff7c76eec8" name="Feeder" motion-control-type="ToolpathFeedRate" communications="serial" connection-keep-alive="false" sync-initial-location="false" allow-unhomed-motion="false" units="Millimeters" max-feed-rate="1000" backlash-offset-x="-1.0" backlash-offset-y="-1.0" backlash-offset-z="0.0" backlash-offset-r="0.0" non-squareness-factor="0.0" backlash-feed-rate-factor="0.1" timeout-milliseconds="2000" connect-wait-time-milliseconds="2000" dollar-wait-time-milliseconds="50" visual-homing-enabled="true" backslash-escaped-characters-enabled="false" remove-comments="true" compress-gcode="false" compression-excludes="[]"" logging-gcode="false" supporting-pre-move="false" using-letter-variables="true" infinity-timeout-milliseconds="60000">
+<serial line-ending-type="LF" port-name="COM6" baud="115200" flow-control="RtsCts" data-bits="Eight" stop-bits="One" parity="None" set-dtr="false" set-rts="false" name="SerialPortCommunications"/>
+<tcp line-ending-type="LF" ip-address="127.0.0.1" port="23" name="TcpCommunications"/>
+<simulated line-ending-type="LF"/>
+<homing-fiducial-location units="Millimeters" x="0.0" y="0.0" z="0.0" rotation="0.0"/>
+<detected-firmware>
+<![CDATA[ FIRMWARE_NAME: Schultz Feeder Controller, FIRMWARE_VERSION: 2.0 ]]>
+</detected-firmware>
+<command type="COMMAND_CONFIRM_REGEX">
+<text>
+<![CDATA[ ^ok.* ]]>
+</text>
+</command>
+<command type="COMMAND_ERROR_REGEX">
+<text>
+<![CDATA[ ^error.* ]]>
+</text>
+</command>
+<command head-mountable-id="actSchultzGetID" type="ACTUATOR_READ_COMMAND">
+<text>
+<![CDATA[ M610N{IntegerValue} ]]>
+</text>
+</command>
+<command head-mountable-id="actSchultzGetID" type="ACTUATOR_READ_REGEX">
+<text>
+<![CDATA[ ^ok.*ID: (?<Value>.+) ]]>
+</text>
+</command>
+<command head-mountable-id="actSchultzPrePick" type="ACTUATE_DOUBLE_COMMAND">
+<text>
+<![CDATA[ M600N{IntegerValue} ]]>
+</text>
+</command>
+<command head-mountable-id="actSchultzPostPick" type="ACTUATE_DOUBLE_COMMAND">
+<text>
+<![CDATA[ M601N{IntegerValue} ]]>
+</text>
+</command>
+<command head-mountable-id="actSchultzAdvIgnorErr" type="ACTUATE_DOUBLE_COMMAND">
+<text>
+<![CDATA[ M601N{IntegerValue}X1 ]]>
+</text>
+</command>
+<command head-mountable-id="actSchultzGetCount" type="ACTUATOR_READ_COMMAND">
+<text>
+<![CDATA[ M603N{IntegerValue} ]]>
+</text>
+</command>
+<command head-mountable-id="actSchultzGetCount" type="ACTUATOR_READ_REGEX">
+<text>
+<![CDATA[ ^ok.*count: (?<Value>\d+).* ]]>
+</text>
+</command>
+<command head-mountable-id="actSchultzClearCount" type="ACTUATE_DOUBLE_COMMAND">
+<text>
+<![CDATA[ M623N{IntegerValue} ]]>
+</text>
+</command>
+<command head-mountable-id="actSchultzGetPitch" type="ACTUATOR_READ_COMMAND">
+<text>
+<![CDATA[ M608N{IntegerValue} ]]>
+</text>
+</command>
+<command head-mountable-id="actSchultzGetPitch" type="ACTUATOR_READ_REGEX">
+<text>
+<![CDATA[ ^ok.(?<Value>.+) ]]>
+</text>
+</command>
+<command head-mountable-id="actSchultzTogglePitch" type="ACTUATE_DOUBLE_COMMAND">
+<text>
+<![CDATA[ M628N{IntegerValue} ]]>
+</text>
+</command>
+<command head-mountable-id="actSchultzGetStatus" type="ACTUATOR_READ_COMMAND">
+<text>
+<![CDATA[ M602N{IntegerValue} ]]>
+</text>
+</command>
+<command head-mountable-id="actSchultzGetStatus" type="ACTUATOR_READ_REGEX">
+<text>
+<![CDATA[ ^ok.*Status: (?<Value>.+) ]]>
+</text>
+</command>
+<command head-mountable-id="ACT1839466fbd184e70" type="ACTUATOR_READ_COMMAND">
+<text>
+<![CDATA[ M710N{IntegerValue} ]]>
+</text>
+</command>
+<command head-mountable-id="ACT1839466fbd184e70" type="ACTUATOR_READ_REGEX">
+<text>
+<![CDATA[ ^ok.*ID: (?<Value>.+) ]]>
+</text>
+</command>
+<command head-mountable-id="ACT1839467ac30e9ef0" type="ACTUATE_DOUBLE_COMMAND">
+<text>
+<![CDATA[ M700N{IntegerValue} ]]>
+</text>
+</command>
+<command head-mountable-id="ACT1839474e9f8d70a8" type="ACTUATE_DOUBLE_COMMAND">
+<text>
+<![CDATA[ M701N{IntegerValue} ]]>
+</text>
+</command>
+<command head-mountable-id="ACT183947a1004b4d50" type="ACTUATOR_READ_COMMAND">
+<text>
+<![CDATA[ M703N{IntegerValue} ]]>
+</text>
+</command>
+<command head-mountable-id="ACT183947a1004b4d50" type="ACTUATOR_READ_REGEX">
+<text>
+<![CDATA[ ^ok\s+(?<Value>.+)$ ]]>
+</text>
+</command>
+<command head-mountable-id="ACT1839486167723654" type="ACTUATOR_READ_COMMAND">
+<text>
+<![CDATA[ M708N{IntegerValue} ]]>
+</text>
+</command>
+<command head-mountable-id="ACT1839486167723654" type="ACTUATOR_READ_REGEX">
+<text>
+<![CDATA[ ^ok\s+(?<Value>.+)$ ]]>
+</text>
+</command>
+<command head-mountable-id="ACT18394872cf8e2d54" type="ACTUATE_DOUBLE_COMMAND">
+<text>
+<![CDATA[ M728N{IntegerValue} ]]>
+</text>
+</command>
+<command head-mountable-id="ACT1839488706a0f45c" type="ACTUATOR_READ_COMMAND">
+<text>
+<![CDATA[ M702N{IntegerValue} ]]>
+</text>
+</command>
+<command head-mountable-id="ACT1839488706a0f45c" type="ACTUATOR_READ_REGEX">
+<text>
+<![CDATA[ ^ok.*Status: (?<Value>.+) ]]>
+</text>
+</command>
+<command head-mountable-id="ACT18394857210e1958" type="ACTUATE_DOUBLE_COMMAND">
+<text>
+<![CDATA[ M723N{IntegerValue} ]]>
+</text>
+</command>
+</driver>
+
 ```
 
 # Setup
 
 ![AddFeeder](https://user-images.githubusercontent.com/2394996/77239413-9d35bd80-6b97-11ea-9b1b-fa7b82e74a6a.png)
+![AddFeeder](https://github.com/user-attachments/assets/912ae4b4-fc9f-4eca-aca9-1f6814585090)
+![AddFeeder](https://private-user-images.githubusercontent.com/125415877/451931275-912ae4b4-fc9f-4eca-aca9-1f6814585090.png)
 
 1. Add a SlotSchultzFeeder by using the New Feeder button in the Feeders panel. The feeder will have a default bank assigned. If you want to change the name, click New and overwrite the automatically assigned name.
 2. Set the SlotSchultzFeeder's name by double clicking it in the table. Use whatever name you use to identify the slot on the machine.
